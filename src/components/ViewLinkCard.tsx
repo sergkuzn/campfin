@@ -48,8 +48,6 @@ export function ViewLinkCard({ access, campWindow, onOpen, onSetUntil, onClose }
     )
   }
 
-  // Built on whatever address this app is served from, so a dev build hands out dev links
-  // and a production build production ones.
   const link = viewLink(window.location.origin, access.code)
   // Only when the camp is dated: an undated camp has no end the link could fall short of.
   const behind =

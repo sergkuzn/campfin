@@ -4,10 +4,8 @@
   "version": "0.8.1",
   "type": "module",
   "scripts": {
-    "vite:dev": "vite --mode dev",
     "vite:prod": "vite --mode prod",
     "build": "tsc -b && vite build",
-    "build:dev": "tsc -b && vite build --mode dev",
     "build:prod": "tsc -b && vite build --mode prod",
     "preview": "vite preview",
     "test": "vitest run",
@@ -15,7 +13,6 @@
     "lint": "biome check --write .",
     "lint:ci": "biome check .",
     "typecheck": "tsc -b",
-    "db:push:dev": "pnpm dlx instant-cli@latest push --app \"$(grep -m1 '^VITE_INSTANT_APP_ID=' .env.dev.local | cut -d= -f2-)\"",
     "db:push:prod": "pnpm dlx instant-cli@latest push --app \"$(grep -m1 '^VITE_INSTANT_APP_ID=' .env.prod.local | cut -d= -f2-)\""
   },
   "dependencies": {

@@ -31,18 +31,6 @@ function readEnv(name: string): string {
 }
 
 /**
- * How the message names itself. The dev and production deployments send into the same chat,
- * so the label is the only thing separating "activate this person" from "activate this
- * person in the database nobody's camp lives in" — the same reason `db:push:dev` and
- * `db:push:prod` are two commands rather than one with a default.
- *
- * It matches the PWA's own naming, so a message and a home-screen icon agree.
- */
-function appLabel(appEnv: string): string {
-  return appEnv === 'prod' ? 'campfin' : 'campfin DEV'
-}
-
-/**
  * `db.tx.accounts[someId]` is an index access, and `noUncheckedIndexedAccess` types it as
  * possibly undefined — while the proxy behind `db.tx` mints a chunk for any id it is given.
  * The same statement `src/db/instant.ts` makes for the browser, repeated because nothing
@@ -90,9 +78,6 @@ export default async function handler(request: Request): Promise<Response> {
   if (token === '') return new Response(null, { status: 400 })
 
   try {
-    // Read before any work is done: a deployment that cannot say which database it speaks
-    // for has no business sending a message about one.
-    const label = appLabel(readEnv('APP_ENV'))
     const db = init({
       appId: readEnv('INSTANT_APP_ID'),
       adminToken: readEnv('INSTANT_APP_ADMIN_TOKEN'),
@@ -120,7 +105,7 @@ export default async function handler(request: Request): Promise<Response> {
       await sendTelegram(
         readEnv('TELEGRAM_BOT_TOKEN'),
         readEnv('TELEGRAM_CHAT_ID'),
-        `${label}: ${user.email} signed in and has no account yet.\nOpen the app → Admin to activate them.`,
+        `campfin: ${user.email} signed in and has no account yet.\nOpen the app → Admin to activate them.`,
       )
       return new Response(null, { status: 202 })
     }

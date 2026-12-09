@@ -11,10 +11,9 @@ Cloudflare Pages).
 
 ## First deployment
 
-1. **Push the schema:** `pnpm db:push:prod` (run `pnpm db:push:dev` first if you have a dev app).
-2. **Connect the host** to the repo — build command `pnpm build`, output directory `dist`.
-3. **Set host variables:** `VITE_INSTANT_APP_ID` and `VITE_APP_ENV=prod`
-   (dev split: [environments.md](environments.md)).
+1. Push the schema and permissions with `pnpm db:push:prod`.
+2. Set `VITE_INSTANT_APP_ID` to the production app ID in the host's build settings.
+3. When ready to publish, deploy manually with build command `pnpm build` and output directory `dist`.
 4. **Create your admin row** in the production app: sign in to the deployed app once, then
    follow [Admin row](development.md#admin-row). Until then, **nobody can create a camp**.
 
@@ -52,13 +51,9 @@ ids are negative — keep the minus. New admins then just join the group.
 
 **No `VITE_` prefix** — that would inline them into the public bundle.
 
-| Variable | Value | Scope (only matters with a dev app) |
-|---|---|---|
-| `INSTANT_APP_ID` | same as `VITE_INSTANT_APP_ID` | per environment |
-| `INSTANT_APP_ADMIN_TOKEN` | InstantDB dashboard → app → Admin token (⚠ **bypasses all permissions**) | per environment |
-| `APP_ENV` | `prod` or `dev` | per environment |
-| `TELEGRAM_BOT_TOKEN` | from @BotFather | shared |
-| `TELEGRAM_CHAT_ID` | from step 2 | shared |
-
-`APP_ENV` has no default: without it the function sends nothing. It labels messages
-*campfin* or *campfin DEV*.
+| Variable | Value |
+|---|---|
+| `INSTANT_APP_ID` | same as `VITE_INSTANT_APP_ID` |
+| `INSTANT_APP_ADMIN_TOKEN` | InstantDB dashboard → app → Admin token (⚠ **bypasses all permissions**) |
+| `TELEGRAM_BOT_TOKEN` | from @BotFather |
+| `TELEGRAM_CHAT_ID` | from step 2 |

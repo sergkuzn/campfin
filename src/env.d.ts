@@ -21,13 +21,7 @@ interface ViteTypeOptions {
   strictImportMetaEnv: unknown
 }
 
-/**
- * The environment variables this app reads. Both are optional because a build really can
- * be missing them, and the code that reads them handles that case.
- */
 interface ImportMetaEnv {
   /** InstantDB app id — which database this build talks to. */
   readonly VITE_INSTANT_APP_ID?: string
-  /** Exactly `'prod'` for the real camp data; anything else is treated as a dev build. */
-  readonly VITE_APP_ENV?: string
 }

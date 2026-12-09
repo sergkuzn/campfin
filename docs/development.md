@@ -26,15 +26,12 @@ src/i18n/        all user-facing strings
 
    ```bash
    pnpm install
-   cp .env.example .env.dev.local   # set VITE_INSTANT_APP_ID to the app id
+   cp .env.example .env.prod.local   # set VITE_INSTANT_APP_ID to the app id
    ```
 
-3. **Push the schema and permissions** to that app: `pnpm db:push:dev`
-4. **Start the dev server:** `pnpm vite:dev`, open it, and sign in with your email.
+3. **Push the schema and permissions** to that app: `pnpm db:push:prod`
+4. **Start the dev server:** `pnpm vite:prod`, open it, and sign in with your email.
 5. **Make yourself admin** (below) — until then you can sign in but not create a camp.
-
-To use a single production app instead, name the file `.env.prod.local` and use the `:prod`
-commands — see [environments.md](environments.md).
 
 ### Admin row
 
@@ -55,13 +52,13 @@ without a grant.
 
 ## Commands
 
-Every command that touches a database names it: `dev` or `prod`.
+The local server uses the production database. Edits affect real camp data.
 
 | Command | What it does |
 |---|---|
-| `pnpm vite:dev` / `vite:prod` | dev server (HMR) against the dev / production DB |
-| `pnpm db:push:dev` / `db:push:prod` | push `instant.schema.ts` + `instant.perms.ts` to that app |
-| `pnpm build:dev` / `build:prod` | typecheck + build `dist/` locally against that DB |
+| `pnpm vite:prod` | dev server (HMR) against the production DB |
+| `pnpm db:push:prod` | push `instant.schema.ts` + `instant.perms.ts` to that app |
+| `pnpm build:prod` | typecheck + build `dist/` locally against that DB |
 | `pnpm build` | same, env from the host — **host only**, locally it has no app id |
 | `pnpm preview` | serve the last build |
 | `pnpm test` | Vitest, once |

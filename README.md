@@ -98,7 +98,7 @@ Read in this order:
 
 1. [Development](docs/development.md) — stack, code layout, running it locally, the admin
    account, commands
-2. [Environments](docs/environments.md) — production and optional dev databases, hosting, CI
+2. [Environments](docs/environments.md) — production database, hosting, CI
 3. [Deploying](docs/deploying.md) — first deployment, Telegram signup alerts
 
 ## InstantDB is shutting down
